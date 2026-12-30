@@ -1,70 +1,63 @@
 # Hospital Intranet Portal – Frontend
 
-A modern employee intranet portal developed as part of a hospital IT training project. The portal centralizes access to daily applications and important departmental documents.
+## Overview
+
+A modern hospital intranet portal developed as part of an IT training project to improve the accessibility, organization, and usability of internal hospital resources.
+
+The portal provides employees with a centralized workspace where they can access daily applications, important documents, and department-specific resources without having to remember individual application URLs.
 
 ## Features
 
-- Employee authentication
+- Employee authentication and authorization
 - Personalized employee dashboard
-- Department-based applications and documents
+- Department-based application filtering
+- Department-based document filtering
 - Web and desktop application categories
 - Favourite applications
 - Hide and restore applications
-- Drag-and-drop application ordering
-- Application and document search
+- Drag-and-drop application reordering
 - Persistent user preferences
+- Application and document search
+- Reset dashboard preferences
 
-## Technologies
+## Technologies Used
 
-- React
-- JavaScript
-- Vite
-- Bootstrap
-- Bootstrap Icons
-- Dnd Kit
-- JWT Authentication
+| Technology | Purpose |
+|---|---|
+| React | Frontend development |
+| JavaScript | Application logic |
+| Vite | Development and build tool |
+| Bootstrap | User interface styling |
+| Bootstrap Icons | Interface icons |
+| React Router | Navigation and protected routes |
+| Dnd Kit | Drag-and-drop functionality |
+| JWT | Authentication |
+| REST API | Backend communication |
 
-## Installation
+## Backend Integration
 
-Clone the repository:
+The frontend communicates with a Python FastAPI backend connected to a PostgreSQL database.
 
-```bash
-git clone https://github.com/hessa7a/hospital-intranet-frontend.git
-cd hospital-intranet-frontend
-npm install
-```
-
-Create a `.env` file in the project root:
-
-```env
-VITE_BACK_END_SERVER_URL=http://localhost:8000/api
-```
-
-Start the development server:
-
-```bash
-npm run dev
-```
-
-Access the portal at:
-
-http://localhost:5173
-
-## Backend Repository
-
+Backend repository:
 https://github.com/hessa7a/hospital-intranet
 
-## Upcoming Features
+## Project Objectives
 
-- Chatbot for application navigation and organizational information
-- Improved dashboard interface
-- Authorized employee account management
-- Additional validation for application preferences
+- Modernize the existing hospital intranet.
+- Improve employee productivity and accessibility.
+- Centralize internal hospital resources.
+- Provide department-specific content.
+- Allow employees to personalize their workspace.
+- Simplify navigation across hospital applications.
 
 ## Project Status
 
-Currently under development as a locally hosted prototype.
+Under active development as a locally hosted prototype.
 
-The project uses dummy data and simulated authentication instead of the hospital's production Active Directory integration. Desktop application launching is currently simulated.
+## Data and Privacy
 
-No real patient or confidential hospital data is used.
+This project uses dummy data for development and testing.
+Authentication uses local employee accounts for demonstration
+purposes rather than production Active Directory integration.
+
+No real patient records or confidential hospital data are used.
