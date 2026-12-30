@@ -1,27 +1,23 @@
-const BASE_URL = `${import.meta.env.VITE_BACK_END_SERVER_URL}`;
+const BASE_URL = import.meta.env.VITE_BACK_END_SERVER_URL;
 
 const currentUser = async () => {
-  try {
-    const config = {
-      headers: {
-        'Authorization': `Bearer ${localStorage.getItem('token')}`
-      }
-    };
+  const res = await fetch(`${BASE_URL}/current_user`, {
+    headers: {
+      Authorization: `Bearer ${localStorage.getItem('token')}`,
+    },
+  });
 
-    const res = await fetch(`${BASE_URL}/current_user`, config);
+  const data = await res.json();
 
-    const data = await res.json();
-
-    if (data.detail) {
-      throw new Error(data.detail);
-    }
-
-    return data;
-  } catch (err) {
-    throw new Error(err.message);
+  if (!res.ok) {
+    throw new Error(
+      typeof data.detail === 'string'
+        ? data.detail
+        : 'Unable to retrieve employee profile'
+    );
   }
+
+  return data;
 };
 
-export {
-  currentUser,
-};
+export { currentUser };

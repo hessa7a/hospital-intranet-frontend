@@ -1,60 +1,39 @@
-// src/services/authService.js
+import { registerToken, removeToken } from '../lib/helpers/jwt-helpers';
+import { currentUser } from './userService';
 
-import { parseToken, registerToken } from "../lib/helpers/jwt-helpers";
-
-const BASE_URL = `${import.meta.env.VITE_BACK_END_SERVER_URL}`;
-
-const signUp = async (formData) => {
-  try {
-    const res = await fetch(`${BASE_URL}/register`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(formData),
-    });
-
-    const data = await res.json();
-
-    if (data.detail) {
-      throw new Error(data.detail);
-    }
-
-    if (data.token) {
-      registerToken(data.token);
-      return parseToken(data.token);
-    }
-
-    throw new Error('Invalid response from server');
-  } catch (err) {
-    throw new Error(err.message);
-  }
-};
+const BASE_URL = import.meta.env.VITE_BACK_END_SERVER_URL;
 
 const signIn = async (formData) => {
-  try {
-    const res = await fetch(`${BASE_URL}/login`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(formData),
-    });
+  const res = await fetch(`${BASE_URL}/login`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(formData),
+  });
 
-    const data = await res.json();
+  const data = await res.json();
 
-    if (data.detail) {
-      throw new Error(data.detail);
-    }
+  if (!res.ok) {
+    throw new Error(
+      typeof data.detail === 'string'
+        ? data.detail
+        : 'Login failed'
+    );
+  }
 
-    if (data.token) {
-      registerToken(data.token);
-      return parseToken(data.token);
-    }
-
+  if (!data.token) {
     throw new Error('Invalid response from server');
+  }
+
+  registerToken(data.token);
+
+  try {
+    return await currentUser();
   } catch (err) {
-    throw new Error(err.message);
+    removeToken();
+    throw err;
   }
 };
 
-export {
-  signUp,
-  signIn,
-};
+export { signIn };

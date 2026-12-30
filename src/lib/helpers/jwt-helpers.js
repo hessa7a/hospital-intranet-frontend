@@ -1,28 +1,44 @@
-export function getUserFromToken(){
-    // pull the raw token from local storage
-    const token = localStorage.getItem('token');
+export function getUserFromToken() {
+  const token = localStorage.getItem('token');
+  const payload = parseToken(token);
 
-   return parseToken(token)
+  if (!payload) {
+    removeToken();
+  }
+
+  return payload;
 }
 
-export function parseToken(token){
-   // if there is no token, then the user is not signed in
-    if(!token) return null
+export function parseToken(token) {
+  if (!token) return null;
 
-    // then extract the payload (second part of the token)
+  try {
     const payload = token.split('.')[1]
+      .replace(/-/g, '+')
+      .replace(/_/g, '/');
 
-    // Convert the serialized payload into JSON
-    const tokenJSON = atob(payload)
+    const paddedPayload = payload.padEnd(
+      Math.ceil(payload.length / 4) * 4,
+      '='
+    );
 
-    // Take that json and convert it back into JS
-    return JSON.parse(tokenJSON)
+    const decoded = JSON.parse(atob(paddedPayload));
+
+    if (!decoded.exp || decoded.exp * 1000 <= Date.now()) {
+      return null;
+    }
+
+    return decoded;
+
+  } catch {
+    return null;
+  }
 }
 
-export function removeToken(){
-    window.localStorage.removeItem('token')
+export function removeToken() {
+  localStorage.removeItem('token');
 }
 
-export function registerToken(token){
-    window.localStorage.setItem('token', token);
+export function registerToken(token) {
+  localStorage.setItem('token', token);
 }

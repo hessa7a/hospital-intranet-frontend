@@ -1,145 +1,64 @@
 import { useContext } from 'react';
-import { Link, useLocation } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { UserContext } from '../../contexts/UserContext';
 import { removeToken } from '../../lib/helpers/jwt-helpers';
 
 const NavBar = () => {
-
   const { user, setUser } = useContext(UserContext);
-  const location = useLocation();
-
-  const showSidebar = user || location.pathname.startsWith('/jobs');
+  const navigate = useNavigate();
 
   const handleSignOut = () => {
     removeToken();
     setUser(null);
+    navigate('/sign-in', { replace: true });
   };
 
-  if (showSidebar) {
-    return (
-      <aside
-        className="bg-white border-end min-vh-100 p-3 d-flex flex-column"
-        style={{ width: '220px' }}
-      >
-
-        <Link className="navbar-brand fw-bold text-primary d-block mb-4" to="/">
-          <i className="bi bi-briefcase-fill me-2"></i>
-          CareerHub
-        </Link>
-
-        {user && (
-          <p className="mb-4">Hello {user.name}</p>
-        )}
-
-        <nav className="nav flex-column gap-2">
-
-          {!user && (
-            <>
-              <Link className="nav-link" to="/">
-                <i className="bi bi-house-door me-2"></i>
-                Home
-              </Link>
-
-              <Link className="nav-link" to="/jobs">
-                <i className="bi bi-search me-2"></i>
-                Browse Jobs
-              </Link>
-
-              <Link className="nav-link" to="/sign-in">
-                <i className="bi bi-box-arrow-in-right me-2"></i>
-                Sign In
-              </Link>
-
-              <Link className="nav-link" to="/sign-up">
-                <i className="bi bi-person-plus me-2"></i>
-                Sign Up
-              </Link>
-            </>
-          )}
-
-          {user?.role === 'applicant' && (
-            <>
-              <Link className="nav-link" to="/jobs">
-                <i className="bi bi-search me-2"></i>
-                Browse Jobs
-              </Link>
-
-              <Link className="nav-link" to="/applicant/applications">
-                <i className="bi bi-file-earmark-text me-2"></i>
-                My Applications
-              </Link>
-            </>
-          )}
-
-          {user?.role === 'company' && (
-            <>
-              <Link className="nav-link" to="/company/dashboard">
-                <i className="bi bi-house-door me-2"></i>
-                Dashboard
-              </Link>
-
-              <Link className="nav-link" to="/company/jobs">
-                <i className="bi bi-briefcase me-2"></i>
-                Manage Jobs
-              </Link>
-
-              <Link className="nav-link" to="/company/applications">
-                <i className="bi bi-people me-2"></i>
-                Applications
-              </Link>
-            </>
-          )}
-
-        </nav>
-
-        {user && (
-          <Link
-            className="nav-link text-danger mt-auto"
-            to="/"
-            onClick={handleSignOut}
-          >
-            <i className="bi bi-box-arrow-right me-2"></i>
-            Sign Out
-          </Link>
-        )}
-
-      </aside>
-    );
-  }
+  if (!user) return null;
 
   return (
-    <nav className="navbar navbar-expand-lg bg-white border-bottom">
-      <div className="container">
+    <aside
+      className="bg-white border-end min-vh-100 p-3 d-flex flex-column"
+      style={{ width: '220px', flexShrink: 0 }}
+    >
 
-        <Link className="navbar-brand fw-bold text-primary" to="/">
-          <i className="bi bi-briefcase-fill me-2"></i>
-          CareerHub
+      <Link
+        className="navbar-brand fw-bold d-block mb-4"
+        to="/dashboard"
+      >
+        <i className="bi bi-hospital me-2"></i>
+        MKCC
+      </Link>
+
+      <div className="mb-4">
+        <strong>{user.name}</strong>
+
+        <p className="text-secondary mb-0">
+          {user.job_title}
+        </p>
+
+        <small className="text-secondary">
+          {user.department?.name}
+        </small>
+      </div>
+
+      <nav className="nav flex-column gap-2">
+
+        <Link className="nav-link" to="/dashboard">
+          <i className="bi bi-house-door me-2"></i>
+          Dashboard
         </Link>
 
-        <ul className="navbar-nav ms-auto d-flex flex-row gap-3 align-items-center">
+      </nav>
 
-          <li className="nav-item">
-            <Link className="nav-link" to="/">Home</Link>
-          </li>
+      <button
+        className="btn btn-outline-danger mt-auto"
+        onClick={handleSignOut}
+      >
+        <i className="bi bi-box-arrow-right me-2"></i>
+        Sign Out
+      </button>
 
-          <li className="nav-item">
-            <Link className="nav-link" to="/jobs">Jobs</Link>
-          </li>
-
-          <li className="nav-item">
-            <Link className="nav-link" to="/sign-in">Sign In</Link>
-          </li>
-
-          <li className="nav-item">
-            <Link className="btn btn-primary" to="/sign-up">
-              Sign Up
-            </Link>
-          </li>
-
-        </ul>
-
-      </div>
-    </nav>
+    </aside>
   );
 };
 
